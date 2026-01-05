@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Forgot Password</title>
+</head>
+<body>
+    <h1>Test Forgot Password API</h1>
+    <button onclick="testForgotPassword()">Test API Call</button>
+    <div id="result"></div>
+
+    <script>
+        async function testForgotPassword() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = 'Testing...';
+            
+            try {
+                const response = await fetch('http://localhost:8000/api/auth/password-reset/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email: 'soklin1220lin@gmail.com'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                resultDiv.innerHTML = `
+                    <h3>Response:</h3>
+                    <p><strong>Status:</strong> ${response.status}</p>
+                    <p><strong>Success:</strong> ${data.success}</p>
+                    <p><strong>Message:</strong> ${data.message}</p>
+                `;
+                
+                console.log('✅ API Response:', data);
+                
+            } catch (error) {
+                resultDiv.innerHTML = `<p style="color: red;">Error: ${error.message}</p>`;
+                console.error('❌ API Error:', error);
+            }
+        }
+    </script>
+</body>
+</html>
